@@ -50,3 +50,22 @@ Man kann beide Arten von Listen auch verschachteln:
     * Wieder zweite Ebene.
         * Und eine dritte Ebene gibt es auch!
         * Jawoll!
+
+---
+
+**F5:**
+
+## Specify Port:
+
+```bash
+ssh -p 2222 user@example.com
+user@example.com's password:
+```
+
+---
+
+**F6:**
+
+> _"Es ist nichts beständiger als die Unbeständigkeit."_
+> > _Immanuel Kant_
+
