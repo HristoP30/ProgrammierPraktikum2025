@@ -2,4 +2,4 @@
 
 ## Text Decoration
 
-Text kann **fett** oder __kursiv__ sein.
+Text kann **fett** oder _kursiv_ sein.
