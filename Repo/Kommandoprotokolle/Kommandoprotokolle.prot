@@ -1,0 +1,22 @@
+Hristo@RLP:~$ ls
+ws
+Hristo@RLP:~$ uptime
+ 11:24:05 up 22 min,  1 user,  load average: 0.08, 0.02, 0.01
+Hristo@RLP:~$ whoami
+Hristo
+Hristo@RLP:~$ uname -a
+Linux RLP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 GNU/Linux
+Hristo@RLP:~$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.0
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+Hristo@RLP:~$ python -V; pip -V
+Python 3.13.5
+pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.13)
