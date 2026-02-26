@@ -1,5 +1,7 @@
-Hristo@RLP:~$ cd ~/ws/propra-2025-10/Programmierpraktikum/Basis/IDE/IDE-First-Steps
-Hristo@RLP:~/ws/propra-2025-10/Programmierpraktikum/Basis/IDE/IDE-First-Steps$ python IDE-First-Steps.py
+Hristo@RLP ~/ws 16:14:27  419
+$ cd ~/ws/propra-2025-10/Programmierpraktikum/Basis/IDE/IDE-First-Steps
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Basis/IDE/IDE-First-Steps 16:16:08  420
+$ python IDE-First-Steps.py
 A3
 ['FUB', 'FBU', 'UFB', 'UBF', 'BUF', 'BFU']
 
