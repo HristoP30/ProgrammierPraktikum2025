@@ -1,13 +1,12 @@
-F1: Wo kann eine Variable mit := initialisiert werden?
+## F1: Wo kann eine Variable mit `:=` initialisiert werden?
 
-Inside a function, the := short assignment statement can be used in place of a var declaration with implicit type.
+Innerhalb einer Funktion kann die Kurzzuweisung `:=` anstelle einer `var`-Deklaration mit implizitem Typ verwendet werden.
 
-Outside a function, every statement begins with a keyword (var, func, and so on) and so the := construct is not available.
+Außerhalb einer Funktion beginnt jede Anweisung mit einem Schlüsselwort (`var`, `func` usw.). Daher ist die `:=`-Schreibweise dort nicht verfügbar.
 
+---
 
-F2: Mit diesem Hintergrundwissen: Was ist der Fehler im folgenden Codeabschnitt?
+## F2: Mit diesem Hintergrundwissen: Was ist der Fehler im folgenden Codeabschnitt?
 
-:= can only be used inside of a function
-
-missmatch between the types int and int32
-
+- `:=` kann nur innerhalb einer Funktion verwendet werden.  
+- Die Typen stimmen nicht überein zwischen `int` und `int32`.
