@@ -1,5 +1,3 @@
-# Fragen & Antworten – Go-Pointer & nil-Verhalten
-
 ### F1: Was passiert, wenn die Funktion `nil` als Parameter bekommt?
 
 Wenn man der Funktion `inc` den Wert `nil` gibt, **stürzt das Programm ab** (es gibt einen **Panic**), weil man versucht, etwas zu ändern, das gar nicht existiert (nil-Zeiger-Dereferenzierung)
