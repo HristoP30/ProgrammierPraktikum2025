@@ -1,0 +1,16 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Sprachen/Go/go-arrays-and-slices 16:45:37  609 
+$ go run go-arrays-and-slices.go
+Names: [Alice Bob Eva]
+evenNumbersSlice: [2 4 6 8]
+evenNumbersSliceShort: [2 4 6 8]
+slice len=5 cap=5 [0 1 2 3 4]
+testing AddElement...
+[4 1 2 3]
+[1 4 2 3]
+[1 2 4 3]
+[1 2 3 4]
+testing RemoveElement...
+[2 3]
+[1 3]
+[1 2]
+[1 2]
