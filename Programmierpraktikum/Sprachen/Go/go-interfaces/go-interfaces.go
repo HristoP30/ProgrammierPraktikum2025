@@ -28,8 +28,8 @@ type MyString struct {
 	lastByteRead int
 }
 
-func NewString(value string) *MyString {
-	return &MyString{value: value, lastByteRead: 0}
+func NewString() *MyString {
+	return &MyString{value: "", lastByteRead: 0}
 }
 
 func (mS *MyString) String() string {
@@ -60,47 +60,95 @@ func (ms *MyString) Write(p []byte) (n int, err error) {
 	return len(p), nil
 }
 
-func main() {
+// A5
 
-	// A1
+type HTTPError struct {
+	statusCode int
+}
+
+func (e HTTPError) Error() string {
+	return fmt.Sprintf("HTTP error with status Code %d", e.statusCode)
+}
+
+type FileError struct {
+	reason string
+}
+
+func (e FileError) Error() string {
+	return fmt.Sprintf("File Error: %s", e.reason)
+}
+
+// A6
+
+func HandleSpeaker(s Speaker) {
+	switch speaker := s.(type) {
+	case Cat:
+		fmt.Println("it's a cat", speaker.Speak())
+	case Dog:
+		fmt.Println("it's a dog", speaker.Speak())
+	default:
+		fmt.Println("it's unknown", speaker.Speak())
+	}
+}
+
+func main() {
+	testCatsAndDogs()
+	testReadWrite()
+	testStringer()
+	testError()
+	testSpeaker()
+}
+
+func testCatsAndDogs() {
 	speakers := []Speaker{Cat{}, Dog{}}
+
 	for _, speaker := range speakers {
 		fmt.Println(speaker.Speak())
 	}
+}
 
-	// A2
-	test := NewString("TEST")
-	fmt.Println(test)
+func testReadWrite() {
+	s := NewString()
+	fmt.Printf("created empty string: %v\n", s.value == "")
+	fmt.Println("writing 'hi there'...")
+	_, _ = s.Write([]byte("hi "))
+	_, _ = s.Write([]byte("there"))
+	fmt.Printf("'hi there' has been written: %v\n", s.value == "hi there")
+}
 
-	// A3
+func testStringer() {
+	testString := "hello there"
+	s := NewString()
+	_, _ = s.Write([]byte(testString))
+	fmt.Printf("string produced via .String() is correct: %v\n", fmt.Sprintf(s.String()) == testString)
+}
 
-	s := NewString("Hello Reader Test")
-	buf := make([]byte, 4)
-
-	for {
-		n, err := s.Read(buf)
-		if n > 0 {
-			fmt.Printf("%q  (read %d bytes)\n", buf[:n], n)
-		}
-
-		if err != nil {
-			if err == io.EOF {
-				fmt.Println("reached end (EOF)")
-			} else {
-				fmt.Printf("unexpected error: %v\n", err)
-			}
-			break
-		}
+func testError() {
+	errors := []error{
+		FileError{},
+		HTTPError{},
+		fmt.Errorf("I am a custom error"),
 	}
 
-	// A4
-	sA4 := NewString("")
-	s1 := []byte("Hello ")
-	s2 := []byte("World ")
-	s3 := []byte("!")
-	sA4.Write(s1)
-	sA4.Write(s2)
-	sA4.Write(s3)
-	fmt.Println(sA4.String())
+	messages := make(map[string]bool)
 
+	for _, err := range errors {
+		messages[err.Error()] = true
+	}
+
+	fmt.Printf("every error got a unique message: %v\n", len(messages) == len(errors))
+}
+
+type Cow struct{}
+
+func (c Cow) Speak() string {
+	return "Moo!"
+}
+
+func testSpeaker() {
+	speakers := []Speaker{Cat{}, Dog{}, Cow{}}
+
+	for _, err := range speakers {
+		HandleSpeaker(err)
+	}
 }

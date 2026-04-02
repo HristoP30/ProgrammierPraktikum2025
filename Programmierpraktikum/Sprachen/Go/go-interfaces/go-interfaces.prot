@@ -1,0 +1,12 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Sprachen/Go/go-interfaces 14:31:40  648 
+$ go run go-interfaces.go 
+Meow!
+Woof!
+created empty string: true
+writing 'hi there'...
+'hi there' has been written: true
+string produced via .String() is correct: true
+every error got a unique message: true
+it's a cat Meow!
+it's a dog Woof!
+it's unknown Moo!
