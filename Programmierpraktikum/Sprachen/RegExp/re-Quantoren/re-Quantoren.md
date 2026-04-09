@@ -72,4 +72,3 @@ greedy
 - `A.*n`: matches `Anomalien`
 
 - `A.*?n`: matches `An`
-
