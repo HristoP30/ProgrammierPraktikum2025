@@ -1,9 +1,9 @@
 -- A1
 CREATE TABLE dogs (
-    DogID INT,
+    DogID   INT,
     DogName TEXT,
-    Gender TEXT,
-    Age INT
+    Gender  TEXT,
+    Age     INT
 );
 
 -- A2
@@ -23,10 +23,10 @@ DROP TABLE dogs;
 
 -- A6
 CREATE TABLE dogs (
-    DogID INT PRIMARY KEY,
+    DogID   INT PRIMARY KEY,
     DogName TEXT NOT NULL,
-    Gender TEXT,
-    Age INT
+    Gender  TEXT,
+    Age     INT
 );
 
 -- A7
