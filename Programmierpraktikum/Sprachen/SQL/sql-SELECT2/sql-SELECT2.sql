@@ -1,0 +1,89 @@
+CREATE TABLE dogs (
+    id          INTEGER PRIMARY KEY,
+    name        TEXT,
+    breed       TEXT,
+    age         INTEGER,
+    gender      TEXT,
+    color       TEXT,
+    birthdate   TEXT,
+    owner_id    INTEGER
+);
+
+INSERT INTO dogs (name, breed, age, gender, color, birthdate, owner_id) VALUES
+('Buddy', 'Labrador Retriever', 3, 'Male', 'Golden', '2019-05-10', 1),
+('Max', 'German Shepherd', 5, 'Male', 'Black and Tan', '2017-08-15', 2),
+('Bella', 'Golden Retriever', 2, 'Female', 'Golden', '2020-02-20', 3),
+('Charlie', 'Poodle', 4, 'Male', 'White', '2018-11-28', 1),
+('Lucy', 'Beagle', 6, 'Female', 'Tricolor', '2016-04-03', 4),
+('Rocky', 'Boxer', 3, 'Male', 'Brindle', '2019-09-08', 5),
+('Luna', 'Siberian Husky', 1, 'Female', 'Gray and White', '2023-01-15', 6),
+('Bailey', 'Dachshund', 8, 'Female', 'Red', '2015-07-20', 7),
+('Cooper', 'Golden Retriever', 2, 'Male', 'Golden', '2020-03-25', 8),
+('Molly', 'Yorkshire Terrier', 5, 'Female', 'Black and Tan', '2017-11-12', 9),
+('Duke', 'Doberman Pinscher', 4, 'Male', 'Black and Rust', '2018-04-30', 10),
+('Zoe', 'Shih Tzu', 7, 'Female', 'White and Brown', '2015-12-03', 11),
+('Goldix', 'Golden Retriever', 6, 'Female', 'Golden', '2017-01-01', 12),
+('Goldiy', 'Golden Retriever', 16, 'Male', 'Golden', '2007-01-01', 12);
+
+
+-- A1
+SELECT COUNT(*)
+From dogs;
+
+-- A2
+SELECT SUM(age)
+FROM dogs;
+
+-- A3
+SELECT AVG(owner_id)
+FROM dogs;
+
+-- A4
+SELECT MIN(age)
+FROM dogs;
+
+-- A5
+SELECT MAX(age)
+FROM dogs;
+
+-- A6
+SELECT AVG(age)
+FROM dogs;
+WHERE gender = 'Female';
+
+-- A7
+SELECT SUM(age)
+FROM dogs
+WHERE breed == 'Golden Retriever';
+
+-- A8
+SELECT COUNT(*)
+FROM dogs
+WHERE gender = 'Male';
+
+-- A9
+SELECT breed, COUNT(*) AS amount
+FROM dogs
+GROUP BY breed;
+
+-- A10
+SELECT owner_id, COUNT(*) AS amount_dogs
+FROM dogs
+GROUP BY owner_id;
+
+-- A11
+SELECT gender, AVG(age) AS average_age
+FROM dogs
+GROUP BY gender;
+
+-- A12
+SELECT owner_id, COUNT(*) as amount
+FROM dogs
+GROUP BY owner_id
+HAVING COUNT(*) >= 2;
+
+-- A13
+SELECT breed, COUNT(*) AS amount
+FROM dogs
+GROUP BY breed
+HAVING COUNT(*) >= 3;
