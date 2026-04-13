@@ -87,3 +87,53 @@ SELECT breed, COUNT(*) AS amount
 FROM dogs
 GROUP BY breed
 HAVING COUNT(*) >= 3;
+
+-- A14
+SELECT name, age
+FROM dogs
+ORDER BY age DESC;
+
+-- A15
+SELECT name, age, breed
+FROM dogs
+ORDER BY age DESC, breed ASC;
+
+-- A16
+SELECT COUNT(DISTINCT color) AS verschiedene_farben
+FROM dogs;
+
+-- A17
+SELECT DISTINCT breed
+FROM dogs;
+
+-- A18
+SELECT *
+FROM dogs
+WHERE name LIKE 'B%';
+
+-- A19
+SELECT *
+FROM dogs
+WHERE breed LIKE '%Retriever%';
+
+-- A20
+INSERT INTO dogs (name, breed, age, gender, color, birthdate, owner_id) 
+VALUES ('Shadow', 'Mixed', 2, 'Male', NULL, '2022-06-06', 13);
+
+-- A21
+SELECT *
+FROM dogs
+WHERE color IS NULL;
+
+-- A22
+SELECT COUNT(*)
+FROM dogs
+WHERE color IS NULL;
+
+-- A23
+SELECT UPPER(breed) AS breed_caps
+FROM dogs;
+
+-- A24
+SELECT name, LENGTH(name) AS name_length
+FROM dogs;
