@@ -163,6 +163,7 @@ PEP 8 empfiehlt, bei Ausdrücken mit Operatoren verschiedener Priorität Leerzei
 
 Ich finde diese Regel unnötig kleinteilig und übertrieben. Sie zwingt den Programmierer, ständig über Operator-Prioritäten nachzudenken, nur um winzige visuelle Unterschiede zu erzeugen.
 
+---
 
 **8. Vergleiche mit `None` immer mit `is` oder `is not` durchführen, nie mit `==`**
 
