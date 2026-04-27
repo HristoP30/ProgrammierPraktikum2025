@@ -1,0 +1,39 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Bibliotheken/Python-Standardbibliothek/m_dataclasses 15:43:32  881 
+$ python m_dataclasses.py
+Titel eines Buches: Learning Python
+
+Unsortiert
+Title:  Learning Python
+Title:  Head First Python
+Title:  Python Crash Course
+
+Sortiert
+Title:  Head First Python
+Title:  Learning Python
+Title:  Python Crash Course
+
+Jahr vor Aenderung
+Title:  Head First Python
+Year:  2023
+Title:  Learning Python
+Year:  2013
+Title:  Python Crash Course
+Year:  2023
+
+Jahr nach Aenderung
+Title:  Head First Python
+Year:  2024
+Title:  Learning Python
+Year:  2013
+Title:  Python Crash Course
+Year:  2023
+
+Versuche frozen Buch zu aendern
+Error:  cannot assign to field 'year'
+
+Deutsch Buch
+Titel:    Python für Dummies
+Sprache:  de
+
+Invalid Type
+Book(title='Head First Python', authors=['Paul Barry'], year='Zweitausendzwanzig', isbn='978-1492051299', language='en')
