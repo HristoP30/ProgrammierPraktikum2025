@@ -13,10 +13,10 @@ Ein Parameter ist das, was in der Funktionsdefinition festgelegt wird (`num1`, `
 def func(a, b):
     print(f"a: {a}, b: {b}")
  
-# Positionsargumente – Zuordnung über die Reihenfolge
+# Positionsargumente: Zuordnung über die Reihenfolge
 func(10, 20)
  
-# Schlüsselwortargumente – Zuordnung über den Namen
+# Schlüsselwortargumente: Zuordnung über den Namen
 func(b=20, a=10)
 ```
 
@@ -49,7 +49,7 @@ def foo(a, b, c):
 # Fehlerhaft
 print(foo(1, b=2, 3))
  
-# Repariert – alle verbleibenden Parameter als Schlüsselwortargumente
+# Repariert: alle verbleibenden Parameter als Schlüsselwortargumente
 print(foo(1, b=2, c=3))
 ```
  
@@ -59,10 +59,10 @@ print(foo(1, b=2, c=3))
 def foo(a, b, c):
     return a + b + c
  
-# Fehlerhaft – 'b' wird doppelt belegt (einmal positional, einmal als Keyword)
+# Fehlerhaft: 'b' wird doppelt belegt (einmal positional, einmal als Keyword)
 print(foo(1, 2, b=3))
  
-# Repariert – nur Positionsargumente verwenden
+# Repariert: nur Positionsargumente verwenden
 print(foo(1, 2, 3))
 ```
  
@@ -75,7 +75,7 @@ def foo(a, b, c=0):
 # Fehlerhaft
 print(foo(a=1, b=2, 3))
  
-# Repariert – Standardwert von 'c' wird genutzt
+# Repariert: Standardwert von 'c' wird genutzt
 print(foo(a=1, b=2))
 ```
 
