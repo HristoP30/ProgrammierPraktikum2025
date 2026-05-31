@@ -1,0 +1,3 @@
+### F1: Ein Pattern, das `glob` nicht darstellen kann
+ 
+`glob` kann ein bestimmtes Zeichen oder eine Zeichenkette nicht an **beliebiger** Stelle ausschließen. Beispiel: „alle Dateien, deren Name **nirgendwo** die Buchstabenfolge `tmp` enthält". Die Zeichenklasse `[!...]` schließt nur **ein einzelnes Zeichen an einer festen Position** aus, nicht eine ganze Zeichenkette an beliebiger Stelle. Dafür braucht man einen regulären Ausdruck (z. B. mit negativem Lookahead `^(?!.*tmp).*$`).
