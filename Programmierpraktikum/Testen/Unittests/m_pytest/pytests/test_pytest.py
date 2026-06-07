@@ -6,6 +6,8 @@ def test_addition():
     assert 1 + 1 == 2
 
 
+# A3
+@pytest.mark.xfail
 def test_sqrt():
     assert math.sqrt(10) ** 2 == pytest.approx(10)
 
