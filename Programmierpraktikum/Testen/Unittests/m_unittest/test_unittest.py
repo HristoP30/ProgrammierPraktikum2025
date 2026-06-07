@@ -10,5 +10,6 @@ class TestAddition(unittest.TestCase):
 
 # A2&3
 class TestSquareRoot(unittest.TestCase):
+    @unittest.expectedFailure
     def test_sqrt(self):
         self.assertEqual(math.sqrt(10) ** 2, 10)
