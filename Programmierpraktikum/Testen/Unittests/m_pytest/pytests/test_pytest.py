@@ -15,3 +15,13 @@ def test_sqrt():
 def test_sqrt_negative_raises():
     with pytest.raises(ValueError):
         math.sqrt(-1)
+
+
+def test_failure1():
+    print("lots\nof\nstuff")
+    assert False
+
+
+def test_failure2():
+    print("still\nmore\nstuff")
+    assert False
