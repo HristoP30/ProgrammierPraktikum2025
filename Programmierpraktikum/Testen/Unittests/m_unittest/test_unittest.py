@@ -8,8 +8,11 @@ class TestAddition(unittest.TestCase):
         self.assertEqual(1 + 1, 2)
 
 
-# A2&3
+# A2&3&4
 class TestSquareRoot(unittest.TestCase):
-    @unittest.expectedFailure
     def test_sqrt(self):
-        self.assertEqual(math.sqrt(10) ** 2, 10)
+        self.assertAlmostEqual(math.sqrt(10) ** 2, 10)
+    # A5
+    def test_sqrt_negative_raises(self):
+        with self.assertRaises(ValueError):
+            math.sqrt(-1)
