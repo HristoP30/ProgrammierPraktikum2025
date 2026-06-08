@@ -1,3 +1,6 @@
 ### **F1:** Stellen Sie sich vor, dass eine neue Methode `Print` auf `Employee` definiert wurde. Wie ändert sich die Ausgabe der Testfunktion?
 
-Wenn man die Methode Print so neu definiert, dass sie nur noch auf Employee existiert, dann ruft `e.Print()` erfolgreich die neue Methode von Employee auf, während `e.Person.Print()` nicht mehr kompiliert, da der eingebettete Typ Person keine Print-Methode mehr besitzt.
+Wenn `Employee` eine eigene `Print`-Methode bekommt, verdeckt sie die von `Person` geerbte Methode.
+`e.Print()` ruft dann die neue Methode von `Employee` auf.
+`e.Person.Print()` funktioniert weiterhin normal, weil man damit direkt auf die
+`Print`-Methode von `Person` zugreift, beide Aufrufe kompilieren ohne Fehler.
