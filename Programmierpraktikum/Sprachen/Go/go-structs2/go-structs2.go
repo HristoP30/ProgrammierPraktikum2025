@@ -5,13 +5,13 @@ import (
 )
 
 func testEmptyStruct() {
-	s1 := struct{}{}
-	s2 := struct{}{}
-	s3 := struct{}{}
+	es1 := struct{}{}
+	es2 := struct{}{}
+	es3 := struct{}{}
 
-	fmt.Println(&s1)
-	fmt.Println(&s2)
-	fmt.Println(&s3)
+	fmt.Printf("Adresse von es1: %p\n", &es1)
+	fmt.Printf("Adresse von es2: %p\n", &es2)
+	fmt.Printf("Adresse von es3: %p\n", &es3)
 }
 
 func main() {

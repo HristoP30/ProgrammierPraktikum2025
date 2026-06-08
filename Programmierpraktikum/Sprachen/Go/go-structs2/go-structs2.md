@@ -27,8 +27,9 @@ var books = []struct {
 
 ### F3: Was fällt Ihnen während der Ausführung auf?
 
-Während der Ausführung fällt auf, dass alle drei Instanzen der leeren Struktur dieselbe leeren Adresse haben.
+### F3: Was fällt Ihnen während der Ausführung auf?
 
+Alle drei Instanzen der leeren Struktur haben dieselbe Speicheradresse.
 
 ---
 
