@@ -9,37 +9,6 @@ func printSlice(s string, x []int) {
 
 func main() {
 
-	// A1
-	names := []string{"Alice", "Bob", "Eva"}
-	fmt.Println("Names:", names)
-
-	// A2
-	evenNumbers := [6]int{2, 4, 6, 8, 10, 12}
-	evenNumbersSlice := evenNumbers[0:4]
-	fmt.Println("evenNumbersSlice:", evenNumbersSlice)
-
-	// A3
-	evenNumbersSliceShort := evenNumbers[:4]
-	fmt.Println("evenNumbersSliceShort:", evenNumbersSliceShort)
-
-	// A4
-	slice := make([]int, 5)
-	for i := range slice {
-		slice[i] = i
-	}
-	printSlice("slice", slice)
-
-	// A5
-	primes := []int{2, 3, 5, 7, 11}
-
-	primesCopy := make([]int, 10)
-
-	copy(primesCopy, primes)
-
-	// Wenn man primesCopy mit make([]int, 10) erstellt und dann mit copy(primesCopy, primes) die 5 Primzahlen kopiert,
-	// landen die Werte 2, 3, 5, 7 und 11 am Anfang (Index 0 bis 4). Die restlichen Plätze (Index 5 bis 9) bleiben 0,
-	// weil copy nur so viele Elemente überträgt, wie die kleinere Länge erlaubt
-
 	// A9
 	testSlices()
 
