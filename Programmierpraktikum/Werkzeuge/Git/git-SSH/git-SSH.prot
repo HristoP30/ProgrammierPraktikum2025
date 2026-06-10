@@ -1,0 +1,26 @@
+Hristo@RLP ~/ws/propra-scratch 15:19:07  1416 
+$ ssh -T git@git.imp.fu-berlin.de
+Welcome to GitLab, @hrip02!
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 15:28:00  1422 
+$ git remote -v
+origin  https://git.imp.fu-berlin.de/hrip02/propra-scratch.git (fetch)
+origin  https://git.imp.fu-berlin.de/hrip02/propra-scratch.git (push)
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 15:28:58  1424 
+$ git remote -v
+origin  git@git.imp.fu-berlin.de:hrip02/propra-scratch.git (fetch)
+origin  git@git.imp.fu-berlin.de:hrip02/propra-scratch.git (push)
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 15:29:01  1425 
+$ git pull
+Already up to date.
