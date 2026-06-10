@@ -1,0 +1,156 @@
+Hristo@RLP ~/ws/propra-scratch 14:20:48  1365 
+$ git add amend.md
+
+Hristo@RLP ~/ws/propra-scratch 14:22:07  1367 
+$ git commit -m "%git-Fehlerbehebung 0h"
+[main c880a0d] %git-Fehlerbehebung 0h
+ 1 file changed, 1 insertion(+)
+ create mode 100644 amend.md
+
+
+
+Hristo@RLP ~/ws/propra-scratch 14:22:41  1368 
+$ git add amend.md
+Hristo@RLP ~/ws/propra-scratch 14:26:55  1369 
+$ git commit --amend
+[main 947ad30] %git-Fehlerbehebung 0h
+ Date: Wed Jun 10 14:22:41 2026 +0200
+ 1 file changed, 2 insertions(+)
+ create mode 100644 amend.md
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 14:32:44  1373 
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        add.md
+        remove.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 14:36:05  1378 
+$ git restore --staged remove.md
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 14:36:11  1379 
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   add.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        remove.md
+
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 14:37:02  1380 
+$ git commit -m "add.md hinzugeguegt"
+[main 9e25feb] add.md hinzugeguegt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 add.md
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 14:37:45  1381 
+$ git add remove.md
+Hristo@RLP ~/ws/propra-scratch 14:38:36  1382 
+$ git commit -m "remove.md hinzugeguegt"
+[main cd12317] remove.md hinzugeguegt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 remove.md
+
+
+
+
+
+ Hristo@RLP ~/ws/propra-scratch 14:42:04  1387 
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   checkout.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Hristo@RLP ~/ws/propra-scratch 14:42:11  1388 
+$ git checkout -- checkout.md
+Hristo@RLP ~/ws/propra-scratch 14:42:46  1389 
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 14:53:02  1394 
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 5 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   restore.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Hristo@RLP ~/ws/propra-scratch 14:53:07  1395 
+$ git restore restore.md
+Hristo@RLP ~/ws/propra-scratch 14:53:29  1396 
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 5 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+
+
+
+
+Hristo@RLP ~/ws/propra-scratch 15:09:03  1398 
+$ git add restore.md
+Hristo@RLP ~/ws/propra-scratch 15:09:09  1399 
+$ git commit -m "restore.md falsch geändert"
+[main 2a15df1] restore.md falsch geändert
+ 1 file changed, 1 insertion(+)
+Hristo@RLP ~/ws/propra-scratch 15:09:17  1400 
+$ git log --oneline
+2a15df1 (HEAD -> main) restore.md falsch geändert
+a81ec16 restore.md hinzugefuegt
+54e1083 checkout.md hinzugefuegt
+cd12317 remove.md hinzugeguegt
+9e25feb add.md hinzugeguegt
+947ad30 %git-Fehlerbehebung 0h
+c0229b8 (origin/main, origin/HEAD) Initial commit
+Hristo@RLP ~/ws/propra-scratch 15:09:23  1401 
+$ git restore --source=a81ec16 restore.md
+Hristo@RLP ~/ws/propra-scratch 15:09:44  1402 
+$ cat restore.md
+Ich bin restore.md
