@@ -1,0 +1,70 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Git/git-Zweitrepo 13:56:28  1334 
+$ git -P show HEAD
+commit 6197be77bc7dfafa0b31cc81c16049982014afbd (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Wed Jun 10 13:56:28 2026 +0200
+
+    %git-ignore 0.5h
+
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..3040d64
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,2 @@
++__pycache__/
++.vscode/
+\ No newline at end of file
+
+
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Git/git-Zweitrepo 14:02:07  1337 
+$ git -P show HEAD
+commit a7ce59bd397b2d14628359388cfbce2332d7e68f (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Wed Jun 10 14:02:07 2026 +0200
+
+    %git-ignore 0.5h
+
+diff --git a/.gitignore b/.gitignore
+index 3040d64..bfbfeba 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,2 +1,3 @@
+ __pycache__/
++*.py[cod]
+ .vscode/
+\ No newline at end of file
+
+
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Git/git-Zweitrepo 14:09:55  1340 
+$ git -P show HEAD
+commit c531177ba7c974c054e2982e64db90b861667c7f (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Wed Jun 10 14:09:55 2026 +0200
+
+    %git-ignore 0.5h
+
+diff --git a/.gitignore b/.gitignore
+index bfbfeba..0671f9c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,3 +1,12 @@
+ __pycache__/
+ *.py[cod]
+-.vscode/
+\ No newline at end of file
++
++# VS Code
++.vscode/*
++!.vscode/settings.json
++!.vscode/tasks.json
++!.vscode/launch.json
++!.vscode/extensions.json
++!.vscode/*.code-snippets
++!*.code-workspace
++*.vsix
+\ No newline at end of file
