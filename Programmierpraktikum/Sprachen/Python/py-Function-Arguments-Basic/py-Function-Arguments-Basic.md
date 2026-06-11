@@ -91,7 +91,7 @@ Die Regel, dass Positionsargumente stets vor Schlüsselwortargumenten stehen mü
 
 ### Variante 1: Nur Positionsargumente
 ``` python
-def taschenrechner(operator, zahl1, zahl2):
+def taschenrechner(operator, zahl1, zahl2, /):
 ```
 
 ### Variante 2: Nur Schlüsselwortargumente
@@ -101,7 +101,7 @@ def taschenrechner(*, num1, num2, operator):
 
 ### Variante 3: Operator als Schlüsselwort, Zahlen als Positionsargumente *(empfohlen)*
 ``` python
-def taschenrechner(zahl1, zahl2, *, operator):
+def taschenrechner(zahl1, zahl2, /, *, operator):
 ```
 
 Variante 3 ist am sinnvollsten. Die beiden Eingabezahlen (zahl1, zahl2) sind natürliche Positionsargumente, man schreibt taschenrechner(5, 3, operator="+"). Das ist übersichtlich und intuitiv.
