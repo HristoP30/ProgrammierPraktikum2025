@@ -1,4 +1,5 @@
 PEP8: CHECK
+go-arrays-and-slices: CHECK
 go-structs1: CHECK
 go-structs2: CHECK
 py-Function-Arguments-Basic: CHECK
