@@ -1,0 +1,43 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Logikdefekte 15:33:13  1469 
+$ git add Logikdefekte.py
+
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Logikdefekte 15:33:18  1470 
+$ git commit -m"Logikdefekte.py Basisversion"
+[main 449bee4] Logikdefekte.py Basisversion
+ 1 file changed, 55 insertions(+)
+ create mode 100644 "Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Logikdefekte/Logikdefekte.py"
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Logikdefekte 15:51:38  1471 
+$ git add Logikdefekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Logikdefekte 15:51:38  1472 
+$ git commit -m"Logikdefekte.py Defektkorrektur"
+[main 29cd1ee] Logikdefekte.py Defektkorrektur
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Logikdefekte 15:51:43  1473 
+$ git -P show HEAD
+commit 29cd1ee91c4f09336282f3b6011376a55e6d4457 (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Fri Jun 12 15:51:43 2026 +0200
+
+    Logikdefekte.py Defektkorrektur
+
+diff --git "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Logikdefekte/Logikdefekte.py" "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Logikdefekte/Logikdefekte.py"
+index 8101e6d..f3b1b5d 100644
+--- "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Logikdefekte/Logikdefekte.py"
++++ "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Logikdefekte/Logikdefekte.py"
+@@ -27,8 +27,10 @@ def secret_santa(input_list: list[str]) -> dict[str, str]:
+ 
+         if len(receivers_list) == 2:
+             if receivers_list.count(input_list[-1]) == 1:
+-                return_dict[person] = input_list[-1]
+-                return_dict[input_list[-1]] = person
++                last_person = input_list[-1]                    # letzte Person aus der Eingabeliste merken
++                receivers_list.remove(last_person)              # letzte Person aus den möglichen Empfängern entfernen
++                return_dict[person] = last_person               # aktuelle Person beschenkt die letzte Person
++                return_dict[last_person] = receivers_list[0]    # letzte Person beschenkt den übrigen Empfänger
+                 break
+ 
+         """ The typical situation, just randomly pick
