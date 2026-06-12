@@ -1,0 +1,138 @@
+Hristo@RLP ~/ws/propra-2025-10 21:47:07  1093 
+$ sudo apt update
+...
+68 packages can be upgraded. Run 'apt list --upgradable' to see them.
+Notice: Repository 'http://deb.debian.org/debian trixie InRelease' changed its 'Version' value from '13.3' to '13.5'
+
+
+Hristo@RLP ~/ws/propra-2025-10 21:47:57  1093 
+$ sudo apt upgrade
+
+Summary:
+  Upgrading: 68, Installing: 0, Removing: 0, Not Upgrading: 0
+  Download size: 57.0 MB
+  Space needed: 473 kB / 1,022 GB available
+
+Continue? [Y/n] y
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 21:49:00  1094 
+$ apt search "midnight commander" 
+avfs/stable 1.2.0-2 amd64
+  virtual filesystem to access archives, disk images, remote locations
+
+far2l/stable 2.6.5~beta+ds-3 amd64
+  Linux port of FAR v2
+
+far2l-data/stable 2.6.5~beta+ds-3 all
+  Linux port of FAR v2, data files
+
+far2l-wx/stable 2.6.5~beta+ds-3 amd64
+  Linux port of FAR v2 - WX GTK UI
+
+gnome-commander/stable 1.18.2-2+b1 amd64
+  nice and fast file manager for the GNOME desktop
+
+gnome-commander-data/stable 1.18.2-2 all
+  Data files for GNOME Commander
+
+junior-system/stable 1.32 all
+  Debian Jr. System tools
+
+krusader/stable 2:2.9.0-2 amd64
+  twin-panel (commander-style) file manager
+
+mc/stable 3:4.8.33-1+deb13u1 amd64
+  Midnight Commander - a powerful file manager
+
+mc-data/stable 3:4.8.33-1+deb13u1 all
+  Midnight Commander - a powerful file manager -- data files
+
+moc/stable 1:2.6.0~svn-r3005-6+b1 amd64
+  ncurses based console audio player
+
+pilot/stable 2.26+dfsg-3 amd64
+  Simple file browser from Alpine, a text-based email client
+
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 21:51:42  1095 
+$ apt show mc 
+Package: mc
+Version: 3:4.8.33-1+deb13u1
+Priority: optional
+Section: utils
+Maintainer: Dmitry Smirnov <onlyjob@debian.org>
+Installed-Size: 1,628 kB
+Provides: mcedit
+Depends: libc6 (>= 2.38), libext2fs2t64 (>= 1.37), libglib2.0-0t64 (>= 2.78.0), libgpm2 (>= 1.20.7), libslang2 (>= 2.2.4), libssh2-1t64 (>= 1.2.8), mc-data (= 3:4.8.33-1+deb13u1)
+Recommends: mailcap, perl, sensible-utils, unzip
+Suggests: antiword, arc | arcanist, arj, binutils, bzip2, cabextract, catdoc, texlive-binaries, clzip | lunzip | lzd | lzip | lziprecover | minilzip | pdlzip | plzip, cpio, ctorrent, dbview, default-jdk>
+Homepage: https://www.midnight-commander.org
+Tag: admin::filesystem, devel::lang:perl, devel::library, implemented-in::c,
+ implemented-in::perl, interface::commandline, interface::text-mode,
+ role::devel-lib, role::program, scope::application, scope::utility,
+ suite::gnu, uitoolkit::ncurses, use::browsing, use::editing,
+ use::organizing, works-with::archive, works-with::file
+Download-Size: 550 kB
+APT-Sources: http://deb.debian.org/debian trixie/main amd64 Packages
+Description: Midnight Commander - a powerful file manager
+ GNU Midnight Commander is a text-mode full-screen file manager. It
+ uses a two panel interface and a subshell for command execution. It
+ includes an internal editor with syntax highlighting and an internal
+ viewer with support for binary files. Also included is Virtual
+ Filesystem (VFS), that allows files on remote systems (e.g. FTP, SSH
+ servers) and files inside archives to be manipulated like real files.
+
+lines 1-26/26 (END)
+
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 21:52:39  1096 
+$ sudo apt install mc 
+Installing:                     
+  mc
+
+Installing dependencies:
+  file  libglib2.0-0t64  libglib2.0-data  libgpm2  libmagic-mgc  libmagic1t64  libxml2  mailcap  mc-data  shared-mime-info  unzip  xdg-user-dirs
+
+Suggested packages:
+  low-memory-monitor  texlive-binaries  | plzip               | ncbi-entrez-direct  gv             libchm-bin     man-db      poedit              sox              | unrar-free  zstd
+  gpm                 clzip             ctorrent              exif                  imagemagick    liblz4-tool    mikmod      | potool            sqlite3          vorbis-tools
+  antiword            | lunzip          dbview                genisoimage           info           libxml2-utils  mpg321      poppler-utils       timidity         wimtools
+  arc                 | lzd             default-jdk-headless  gettext               jlha-utils     links2         mplayer     procyon-decompiler  unace            wv
+  | arcanist          | lzip            djview4               ghostscript           | lhasa        links          odt2txt     python3-boto        | unace-nonfree  xpdf
+  arj                 | lziprecover     djvulibre-bin         glade                 kchmviewer     | w3m          | unoconv   python3-tz          unalz            | pdf-viewer
+  cabextract          | minilzip        elinks                gputils               libaspell-dev  | lynx         p7zip-full  rar                 unar             xpmutils
+  catdoc              | pdlzip          epub-utils            groff-base            libbatik-java  lyx            par2        rpm                 unrar            zip
+
+Summary:
+  Upgrading: 0, Installing: 13, Removing: 0, Not Upgrading: 0
+  Download size: 6,919 kB
+  Space needed: 41.5 MB / 1,022 GB available
+
+Continue? [Y/n] y
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 21:52:56  1097 
+$ apt list --installed "m*" 
+mailcap/stable,now 3.74 all [installed,automatic]
+make/stable,now 4.4.1-2 amd64 [installed,automatic]
+manpages-dev/stable,now 6.9.1-1 all [installed,automatic]
+manpages/stable,now 6.9.1-1 all [installed,automatic]
+mawk/stable,now 1.3.4.20250131-1 amd64 [installed]
+mc-data/stable,now 3:4.8.33-1+deb13u1 all [installed,automatic]
+mc/stable,now 3:4.8.33-1+deb13u1 amd64 [installed]
+media-types/stable,now 13.0.0 all [installed,automatic]
+mount/stable,now 2.41-5 amd64 [installed]
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 21:55:26  1097 
+$ sudo apt autoremove
+Summary:                        
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 0
