@@ -1,0 +1,56 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Indexierungsdefekte 14:52:21  1449 
+$ git add Indexierungsdefekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Indexierungsdefekte 14:52:29  1450 
+
+
+
+$ git commit -m"Indexierungsdefekte.py Basisversion"
+[main d8150d6] Indexierungsdefekte.py Basisversion
+ 1 file changed, 28 insertions(+)
+ create mode 100644 "Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Indexierungsdefekte/Indexierungsdefekte.py"
+
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Indexierungsdefekte 15:14:52  1460 
+$ git add Indexierungsdefekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Indexierungsdefekte 15:16:13  1461 
+$ git commit -m"Indexierungsdefekte.py Defektkorrektur"
+[main 7fb6548] Indexierungsdefekte.py Defektkorrektur
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Indexierungsdefekte 15:16:18  1462 
+$ git -P show HEAD
+commit 7fb6548cbdf2d185e0d35b229a59edc68cb0d9ea (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Fri Jun 12 15:16:18 2026 +0200
+
+    Indexierungsdefekte.py Defektkorrektur
+
+diff --git "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Indexierungsdefekte/Indexierungsdefekte.py" "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Indexierungsdefekte/Indexierungsdefekte.py"
+index 0c13282..f106773 100644
+--- "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Indexierungsdefekte/Indexierungsdefekte.py"
++++ "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Indexierungsdefekte/Indexierungsdefekte.py"
+@@ -10,19 +10,19 @@ def find_substring(outer_string: str, sub_string:str) -> (str, str):
+ 
+     outer_len = len(outer_string)
+     sub_len = len(sub_string)
+-    flag = 1
++    notFound = 1
+     i = 0   # declaring i beforehand so we can use it in the return statement
+ 
+     for i in range(outer_len):
+         for j in range(sub_len):
+-            if outer_string[i+j] != sub_string[j]:
++            if (i+j >= outer_len) or (outer_string[i+j] != sub_string[j]):      # wuerde der Index ueber das Stringende hinausgehen, ist es hier kein Treffer
+                 break
+         else:
+             # wind up here if for j loop terminates naturally
+-            flag = 0
++            notFound = 0
+             break  # break out of i loop
+ 
+-    return outer_string[:(i+flag)], outer_string[(i+flag):]
++    return outer_string[:(i+notFound)], outer_string[(i+notFound):]
+ 
+ 
+ print(find_substring("Hello", "l"))
+\ No newline at end of file
