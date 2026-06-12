@@ -1,0 +1,30 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Web/HTTP/http-POST 18:32:56  1486 
+$ nc httpbin.org 80 < http-POST-form.crlf
+HTTP/1.1 200 OK
+Date: Fri, 12 Jun 2026 16:32:59 GMT
+Content-Type: application/json
+Content-Length: 431
+Connection: keep-alive
+Server: gunicorn/19.9.0
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+
+{
+  "args": {}, 
+  "data": "", 
+  "files": {}, 
+  "form": {
+    "password": "geheim123", 
+    "remember": "on", 
+    "username": "testuser"
+  }, 
+  "headers": {
+    "Content-Length": "48", 
+    "Content-Type": "application/x-www-form-urlencoded", 
+    "Host": "httpbin.org", 
+    "X-Amzn-Trace-Id": "Root=1-6a2c34bb-750bf6ff23bb23e65502a224"
+  }, 
+  "json": null, 
+  "origin": "84.63.118.43", 
+  "url": "http://httpbin.org/post"
+}
