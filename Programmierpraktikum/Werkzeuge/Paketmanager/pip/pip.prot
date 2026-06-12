@@ -1,0 +1,26 @@
+(propra) Hristo@RLP ~/ws/propra-2025-10 22:05:32  1105 
+$ python -c "import colorama as c; print('Ich bin ein' + c.Fore.RED + ' rotes ' + c.Style.RESET_ALL + 'Wort')"
+Ich bin ein rotes Wort
+
+
+
+(propra) Hristo@RLP ~/ws/propra-2025-10 22:05:49  1106 
+$ pip freeze
+colorama==0.4.4
+
+
+
+(propra) Hristo@RLP ~/ws/propra-2025-10 22:07:51  1110 
+$ pip uninstall colorama
+Found existing installation: colorama 0.4.6
+Uninstalling colorama-0.4.6:
+  Would remove:
+    /home/Hristo/venv/propra/lib/python3.13/site-packages/colorama-0.4.6.dist-info/*
+    /home/Hristo/venv/propra/lib/python3.13/site-packages/colorama/*
+Proceed (Y/n)? y
+  Successfully uninstalled colorama-0.4.6
+
+
+
+(propra) Hristo@RLP ~/ws/propra-2025-10 22:08:04  1111 
+$ pip freeze
