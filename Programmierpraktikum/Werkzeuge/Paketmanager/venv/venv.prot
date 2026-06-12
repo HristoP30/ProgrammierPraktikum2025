@@ -1,0 +1,25 @@
+Hristo@RLP ~/ws/propra-2025-10 21:39:05  1090 
+$ mkdir ~/venv 
+
+Hristo@RLP ~/ws/propra-2025-10 21:39:07  1091 
+$ python -m venv ~/venv/propra
+
+Hristo@RLP ~/ws/propra-2025-10 21:39:31  1092 
+$ which python 
+/usr/bin/python
+
+Hristo@RLP ~/ws/propra-2025-10 21:39:45  1093 
+$ source ~/venv/propra/bin/activate  
+(propra) Hristo@RLP ~/ws/propra-2025-10 21:40:07  1094 
+
+(propra) Hristo@RLP ~/ws/propra-2025-10 21:40:07  1094 
+$ which python
+/home/Hristo/venv/propra/bin/python
+
+Hristo@RLP ~/ws/propra-2025-10 21:41:58  1088 
+$ init_propra
+(propra) Hristo@RLP ~/ws/propra-2025-10 21:42:06  1089 
+
+(propra) Hristo@RLP ~/ws/propra-2025-10 21:42:06  1089 
+$ which python
+/home/Hristo/venv/propra/bin/python
