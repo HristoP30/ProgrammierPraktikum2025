@@ -1,0 +1,36 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Off-by-1-Defekte 13:44:11  1517 
+$ git add Off-by-1-Defekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Off-by-1-Defekte 13:44:19  1518 
+$ git commit -m"Off-by-1-Defekte.py Basisversion"
+[main 6de49eb] Off-by-1-Defekte.py Basisversion
+ 1 file changed, 49 insertions(+)
+ create mode 100644 "Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Off-by-1-Defekte/Off-by-1-Defekte.py"
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Off-by-1-Defekte 13:44:24  1519 
+$ git add Off-by-1-Defekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Off-by-1-Defekte 13:48:54  1520 
+$ git commit -m"Off-by-1-Defekte.py Defektkorrektur"
+[main 2a70884] Off-by-1-Defekte.py Defektkorrektur
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Off-by-1-Defekte 13:48:59  1521 
+$ git -P show HEAD
+commit 2a70884998ea24b96f686674d026f3ec3cfea788 (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Sat Jun 13 13:48:59 2026 +0200
+
+    Off-by-1-Defekte.py Defektkorrektur
+
+diff --git "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Off-by-1-Defekte/Off-by-1-Defekte.py" "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Off-by-1-Defekte/Off-by-1-Defekte.py"
+index 1d92571..25f469c 100644
+--- "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Off-by-1-Defekte/Off-by-1-Defekte.py"
++++ "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Off-by-1-Defekte/Off-by-1-Defekte.py"
+@@ -41,7 +41,7 @@ def showday(daynumber: int, isleapyear: bool) -> (str, int):
+     # now do the computation:
+     if daynumber > 0:
+         for month in months:
+-            if daynumber < month.days:  # the right month
++            if daynumber <= month.days:  # added = to take into account the last day fo the month as well
+                 return month.name, daynumber
+             daynumber = daynumber - month.days  # not the right month, subtract it and continue
+     raise ValueError("invalid daynumber")
