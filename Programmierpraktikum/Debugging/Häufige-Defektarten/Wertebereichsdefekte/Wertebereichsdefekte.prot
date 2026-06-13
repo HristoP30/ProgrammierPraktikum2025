@@ -1,0 +1,38 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Wertebereichsdefekte 14:26:09  1537 
+$ git add Wertebereichsdefekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Wertebereichsdefekte 14:26:13  1538 
+$ git commit -m"Wertebereichsdefekte.py Basisversion"
+[main 3474ed7] Wertebereichsdefekte.py Basisversion
+ 1 file changed, 16 insertions(+)
+ create mode 100644 "Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Wertebereichsdefekte/Wertebereichsdefekte.py"
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Wertebereichsdefekte 14:45:43  1539 
+$ git add Wertebereichsdefekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Wertebereichsdefekte 14:45:43  1540 
+$ git commit -m"Wertebereichsdefekte.py Defektkorrektur"
+[main 767ad83] Wertebereichsdefekte.py Defektkorrektur
+ 1 file changed, 4 insertions(+)
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Wertebereichsdefekte 14:45:47  1541 
+$ git -P show HEAD
+commit 767ad834421b450e425c1739b38c7e3c0481f2c2 (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Sat Jun 13 14:45:47 2026 +0200
+
+    Wertebereichsdefekte.py Defektkorrektur
+
+diff --git "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Wertebereichsdefekte/Wertebereichsdefekte.py" "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Wertebereichsdefekte/Wertebereichsdefekte.py"
+index 3e6908d..953f99d 100644
+--- "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Wertebereichsdefekte/Wertebereichsdefekte.py"
++++ "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Wertebereichsdefekte/Wertebereichsdefekte.py"
+@@ -10,6 +10,10 @@ def is_prime(number: int) -> bool:
+     if number <= 1:
+         return False
+ 
++    # Sonderfälle 2, 3, 4 handeln
++    if number <= 4:     
++        return number != 4
++    
+     for i in range(2, int(number * 0.5)):
+         if number % i == 0:
+             return False
