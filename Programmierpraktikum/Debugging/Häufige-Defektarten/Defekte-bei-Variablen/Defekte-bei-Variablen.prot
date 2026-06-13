@@ -1,0 +1,37 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Defekte-bei-Variablen 14:54:37  1546 
+$ git add Defekte-bei-Variablen.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Defekte-bei-Variablen 14:54:39  1546 
+$ git commit -m"Defekte-bei-Variablen.py Basisversion"
+[main a208e88] Defekte-bei-Variablen.py Basisversion
+ 1 file changed, 93 insertions(+)
+ create mode 100644 "Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Defekte-bei-Variablen/Defekte-bei-Variablen.py"
+
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Defekte-bei-Variablen 15:02:35  1547 
+$ git add Defekte-bei-Variablen.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Defekte-bei-Variablen 15:02:37  1548 
+$ git commit -m"Defekte-bei-Variablen.py Defektkorrektur"
+[main 0586566] Defekte-bei-Variablen.py Defektkorrektur
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Defekte-bei-Variablen 15:02:41  1549 
+$ git -P show HEAD
+commit 0586566ba4ff6ca4af6c29d18cdfc9cef150707f (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Sat Jun 13 15:02:41 2026 +0200
+
+    Defekte-bei-Variablen.py Defektkorrektur
+
+diff --git "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Defekte-bei-Variablen/Defekte-bei-Variablen.py" "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Defekte-bei-Variablen/Defekte-bei-Variablen.py"
+index 1b318d0..877b353 100644
+--- "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Defekte-bei-Variablen/Defekte-bei-Variablen.py"
++++ "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Defekte-bei-Variablen/Defekte-bei-Variablen.py"
+@@ -58,7 +58,7 @@ def do_turn(
+         """ ...and use the rank of the card at that index as the one to ask for.
+         """
+         rank_to_check = list(player_hand.keys())[index]
+-        found = check_card(hand_name, opponent_hand, rank_to_check, player_hand)
++        found = check_card(hand_name, player_hand, rank_to_check, opponent_hand)    # Fix order of argumets
+ 
+         if not found:
+             break
