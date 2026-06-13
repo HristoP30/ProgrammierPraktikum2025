@@ -1,0 +1,43 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Anordnungsdefekte 14:07:27  1526 
+$ git add Anordnungsdefekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Anordnungsdefekte 14:07:31  1527 
+$ git commit -m"Anordnungsdefekte.py Basisversion"
+[main a06da15] Anordnungsdefekte.py Basisversion
+ 1 file changed, 41 insertions(+)
+ create mode 100644 "Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Anordnungsdefekte/Anordnungsdefekte.py"
+
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Anordnungsdefekte 14:17:49  1528 
+$ git add Anordnungsdefekte.py
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Anordnungsdefekte 14:17:51  1529 
+$ git commit -m"Anordnungsdefekte.py Defektkorrektur"
+[main ee9394d] Anordnungsdefekte.py Defektkorrektur
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Debugging/Häufige-Defektarten/Anordnungsdefekte 14:17:56  1530 
+$ git -P show HEAD
+commit ee9394d62beffd8d913472974cf1766edca7f07c (HEAD -> main)
+Author: Hristo Popovski <hristo.popovski@fu-belin.de>
+Date:   Sat Jun 13 14:17:56 2026 +0200
+
+    Anordnungsdefekte.py Defektkorrektur
+
+diff --git "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Anordnungsdefekte/Anordnungsdefekte.py" "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Anordnungsdefekte/Anordnungsdefekte.py"
+index 410e9ac..0f2468a 100644
+--- "a/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Anordnungsdefekte/Anordnungsdefekte.py"
++++ "b/Programmierpraktikum/Debugging/H\303\244ufige-Defektarten/Anordnungsdefekte/Anordnungsdefekte.py"
+@@ -25,10 +25,11 @@ def check_card(
+         if len(hand_of_player[rank_of_card]) == 4:
+             print(f"{name_of_hand} lays down {rank_of_card}")
+             del hand_of_player[rank_of_card]
+-
+-            return True
+-        else:
+-            return False
++        
++        # return-Anweisungen gehören zur äußeren if-Abfrage
++        return True    
++    else:
++        return False
+ 
+ 
+ hand_name = "HAND"
