@@ -10,6 +10,10 @@ def is_prime(number: int) -> bool:
     if number <= 1:
         return False
 
+    # Sonderfälle 2, 3, 4 handeln
+    if number <= 4:     
+        return number != 4
+    
     for i in range(2, int(number * 0.5)):
         if number % i == 0:
             return False
