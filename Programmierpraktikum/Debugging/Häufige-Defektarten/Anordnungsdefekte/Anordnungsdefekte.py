@@ -25,10 +25,11 @@ def check_card(
         if len(hand_of_player[rank_of_card]) == 4:
             print(f"{name_of_hand} lays down {rank_of_card}")
             del hand_of_player[rank_of_card]
-
-            return True
-        else:
-            return False
+        
+        # return-Anweisungen gehören zur äußeren if-Abfrage
+        return True    
+    else:
+        return False
 
 
 hand_name = "HAND"
