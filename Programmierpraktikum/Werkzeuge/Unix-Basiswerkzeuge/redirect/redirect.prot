@@ -1,0 +1,80 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 15:58:17  1586 
+$ wc -l /etc/passwd
+22 /etc/passwd
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 15:59:32  1587 
+$ wc -l < /etc/passwd
+22
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:01:55  1588 
+$ echo "Hallo Welt!" > redirect_hallo.txt
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:02:07  1589 
+$ cat redirect_hallo.txt
+Hallo Welt!
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:02:08  1590 
+$ echo "Das ist neu" > redirect_hallo.txt
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:02:15  1591 
+$ cat redirect_hallo.txt
+Das ist neu
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:02:33  1592 
+$ echo "Hallo Welt!" >> redirect_hallo.txt
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:02:34  1593 
+$ cat redirect_hallo.txt
+Das ist neu
+Hallo Welt!
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:02:41  1594 
+$ ls /nicht_existent 2> redirect_fehler.txt
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:04:17  1595 
+$ cat redirect_fehler.txt
+ls: cannot access '/nicht_existent': No such file or directory
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:06:24  1596 
+$ ls /tmp /nicht_existent > redirect_ausgabe_und_fehler.txt 2>&1
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:06:29  1597 
+$ cat redirect_ausgabe_und_fehler.txt
+ls: cannot access '/nicht_existent': No such file or directory
+/tmp:
+systemd-private-7cdd213164784466b2f1b1a958d95cff-systemd-logind.service-tNMeKp
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:08:43  1598 
+$ ls -l /usr/bin | grep grep
+lrwxrwxrwx 1 root root           6 Aug 19  2024 bzegrep -> bzgrep
+lrwxrwxrwx 1 root root           6 Aug 19  2024 bzfgrep -> bzgrep
+-rwxr-xr-x 1 root root        3775 Aug 19  2024 bzgrep
+-rwxr-xr-x 1 root root          41 Jan  4  2024 egrep
+-rwxr-xr-x 1 root root          41 Jan  4  2024 fgrep
+-rwxr-xr-x 1 root root      203152 Jan  4  2024 grep
+lrwxrwxrwx 1 root root          25 Apr  3  2025 lzegrep -> /etc/alternatives/lzegrep
+lrwxrwxrwx 1 root root          25 Apr  3  2025 lzfgrep -> /etc/alternatives/lzfgrep
+lrwxrwxrwx 1 root root          24 Apr  3  2025 lzgrep -> /etc/alternatives/lzgrep
+-rwxr-xr-x 1 root root       39344 Jul 30  2025 pgrep
+lrwxrwxrwx 1 root root           5 Jul 30  2025 pkill -> pgrep
+-rwxr-xr-x 1 root root        4395 Jul 27  2025 ptargrep
+-rwxr-xr-x 1 root root          30 Jul 21  2023 rgrep
+lrwxrwxrwx 1 root root           6 Apr  3  2025 xzegrep -> xzgrep
+lrwxrwxrwx 1 root root           6 Apr  3  2025 xzfgrep -> xzgrep
+-rwxr-xr-x 1 root root       10413 Apr  3  2025 xzgrep
+-rwxr-xr-x 1 root root          29 Jan 17  2025 zegrep
+-rwxr-xr-x 1 root root          29 Jan 17  2025 zfgrep
+-rwxr-xr-x 1 root root        8199 Jan 17  2025 zgrep
+-rwxr-xr-x 1 root root        2830 Mar 11  2025 zipgrep
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:11:22  1599 
+$ ls ~/ | xargs wc -l
+wc: go: No such file or directory
+wc: venv: No such file or directory
+wc: ws: No such file or directory
+0 total
+
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/redirect 16:11:49  1600 
+$ ls -l /tmp | tee redirect_tmp.txt
+total 0
+drwx------ 3 root root 60 Jun 20 14:21 systemd-private-7cdd213164784466b2f1b1a958d95cff-systemd-logind.service-tNMeKp
