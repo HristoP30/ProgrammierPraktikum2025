@@ -1,0 +1,5 @@
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/Dateibaum-beschaffen 14:27:05  1555 
+$ tar xf propra-etc-tree.tar.xz -C ~/ws/tmp/
+Hristo@RLP ~/ws/propra-2025-10/Programmierpraktikum/Werkzeuge/Unix-Basiswerkzeuge/Dateibaum-beschaffen 14:27:20  1556 
+$ ls ~/ws/tmp/
+go1.26.0.linux-amd64.tar.gz  propra_etc
