@@ -1,10 +1,3 @@
-# Die Methoden des Sherlock Holmes
-
-Grundlage: R. C. Metzger, *Debugging by Thinking*, Kapitel 2 „Sherlock Holmes" (S. 15–31).
-Die 10 Kategorien sind auf Deutsch benannt, der englische Originaltitel steht in Klammern.
-
----
-
 ## F1: Sind einige Kategorien für eine Deduktion nicht notwendig? Welche und warum?
 
 Ja. Eine Deduktion braucht nur wahre Fakten und logisch zwingende Schlüsse. Zwei Kategorien gehören für mich nicht dazu:
