@@ -1,9 +1,3 @@
-# Der Weg des Psychologen
-
-Grundlage: R. C. Metzger, *Debugging by Thinking*, Kapitel 12 (S. 387–413), besonders Abschnitt 12.5.8.
-
----
-
 ## F1: Nützt mir Wissen über menschliches Verhalten beim Debugging?
 
 Ja.
