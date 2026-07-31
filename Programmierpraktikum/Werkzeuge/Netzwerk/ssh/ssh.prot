@@ -1,0 +1,153 @@
+Hristo@RLP ~/ws/propra-2025-10 12:17:57  1640 
+$ ssh hrip02@andorra.imp.fu-berlin.de
+#################################################################
+
+Welcome to Freie Universität Berlin
+
+#################################################################
+
+!!! Please don't run compute-jobs on this host !!!
+
+This host is for office work only.
+
+compute-jobs RUNNING on this host WILL BE KILLED without further notice.
+
+
+!!! Bitte keine Rechenjobs auf diesem Rechner laufen lassen !!!
+
+Er dient nur als remote Office-Server.
+
+RECHENJOBS WERDEN ohne Rückfrage GEKILLED.
+
+
+https://www.mi.fu-berlin.de/w/IT/ComputeServer
+
+
+
+hrip02@andorra:~$ exit
+Abgemeldet
+Connection to andorra.imp.fu-berlin.de closed.
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 12:25:03  1641 
+$ ssh-keygen -t ed25519 -f ~/.ssh/ed25519
+Generating public/private ed25519 key pair.
+Enter passphrase for "/home/Hristo/.ssh/ed25519" (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/Hristo/.ssh/ed25519
+Your public key has been saved in /home/Hristo/.ssh/ed25519.pub
+The key fingerprint is:
+SHA256:THw9Adiz3oiUTyIialNvIma887h3Qcm8HIOryRRy+Bo Hristo@RLP
+The key's randomart image is:
++--[ED25519 256]--+
+|         o...    |
+|       .. o. .   |
+| .  + . o..oo    |
+|o.oo.B.o+.o  .   |
+|o+o.=.+oS* o     |
+|EO.o *  . + .    |
+|*o* o .          |
+|.*.. .           |
+| o=..            |
++----[SHA256]-----+
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 12:25:52  1642 
+$ ssh-copy-id -i ~/.ssh/id_ed25519.pub hrip02@andorra.imp.fu-berlin.de
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/Hristo/.ssh/id_ed25519.pub"
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+hrip02@andorra.imp.fu-berlin.de's password: 
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with: "ssh -i /home/Hristo/.ssh/id_ed25519 'hrip02@andorra.imp.fu-berlin.de'"
+and check to make sure that only the key(s) you wanted were added.
+
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 12:26:26  1643 
+$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIMlS9J6GQXz+g5QORj7aK09xDRPX0N8XUtpJDqv1OA5 hristo.popovski@fu-berlin.de
+
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 12:27:36  1645 
+$ ssh hrip02@andorra.imp.fu-berlin.de
+Linux andorra 6.12.96+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.96-1 (2026-07-20) x86_64
+#################################################################
+
+Welcome to Freie Universität Berlin
+
+#################################################################
+
+!!! Please don't run compute-jobs on this host !!!
+
+This host is for office work only.
+
+compute-jobs RUNNING on this host WILL BE KILLED without further notice.
+
+
+!!! Bitte keine Rechenjobs auf diesem Rechner laufen lassen !!!
+
+Er dient nur als remote Office-Server.
+
+RECHENJOBS WERDEN ohne Rückfrage GEKILLED.
+
+
+https://www.mi.fu-berlin.de/w/IT/ComputeServer
+
+Last login: Fri Jul 31 12:27:27 2026 from 87-77-213-47.mna.fu-berlin.de
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 12:30:10  1646 
+$ eval "$(ssh-agent -s)"
+Agent pid 4607
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 12:30:10  1647 
+$ ssh-add ~/.ssh/id_ed25519
+Identity added: /home/Hristo/.ssh/id_ed25519 (hristo.popovski@fu-berlin.de)
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 12:31:03  1648 
+$ ssh hrip02@andorra.imp.fu-berlin.de
+Linux andorra 6.12.96+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.96-1 (2026-07-20) x86_64
+#################################################################
+
+Welcome to Freie Universität Berlin
+
+#################################################################
+
+!!! Please don't run compute-jobs on this host !!!
+
+This host is for office work only.
+
+compute-jobs RUNNING on this host WILL BE KILLED without further notice.
+
+
+!!! Bitte keine Rechenjobs auf diesem Rechner laufen lassen !!!
+
+Er dient nur als remote Office-Server.
+
+RECHENJOBS WERDEN ohne Rückfrage GEKILLED.
+
+
+https://www.mi.fu-berlin.de/w/IT/ComputeServer
+
+Last login: Fri Jul 31 12:27:44 2026 from 87-77-213-47.mna.fu-berlin.de 
+
+
+
+
+Hristo@RLP ~/ws/propra-2025-10 12:36:10  1650 
+$ grep ssha ~/.bashrc
+}alias ssha='eval "$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519'
+
