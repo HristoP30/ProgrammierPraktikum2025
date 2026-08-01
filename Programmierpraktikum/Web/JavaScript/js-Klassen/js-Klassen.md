@@ -1,0 +1,5 @@
+### *F1: Erklären Sie anhand Ihrer Ausgabe, wie JavaScript bei einem Methodenaufruf (z. B. hund.sprechen()) durch diese Kette wandert, bis es die passende Methode findet: Welche Attribute von welchen Objekten werden der Reihe nach benutzt? Welcher Wert kommt dabei jeweils heraus?*
+
+Bei `hund.sprechen()` sucht JavaScript zuerst im Objekt `hund` selbst. Dort gibt es die Methode `sprechen` nicht. Also geht die Suche weiter zum Prototyp `Hund.prototype`. Auch dort ist die Methode nicht zu finden. Deshalb folgt JavaScript der Prototyp-Kette weiter zu `Tier.prototype`.
+
+In `Tier.prototype` gibt es die Methode `sprechen`. Sie wird jetzt ausgeführt. Damit endet die Suche. Die restlichen Prototypen schaut sich JavaScript gar nicht mehr an. Wäre die Methode auch dort nicht da, würde die Suche bei `Object.prototype` weitergehen und am Ende bei `null` aufhören.
